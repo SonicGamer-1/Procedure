@@ -1,7 +1,10 @@
 #pragma once
 
-#include "dataTypes/Matrix.h"
-#include "dataTypes/RGB.h"
+#include "procedure/dataTypes/Matrix.h"
+#include "procedure/dataTypes/RGB.h"
 
+namespace procedure
+{
 void advanceSeed(int &seed);
 void modifyMatrix(Matrix<RGB> &matrix, int &seed);
+}

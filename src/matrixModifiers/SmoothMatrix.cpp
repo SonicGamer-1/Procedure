@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <cstdint>
 
+namespace procedure
+{
 void smoothMatrix(Matrix<RGB> &matrix, float smoothingFactor, int radius, int passes)
 {
     if (matrix.rows == 0 || matrix.cols == 0 || radius <= 0 || passes <= 0)
@@ -70,10 +72,10 @@ void smoothMatrix(Matrix<RGB> &matrix, float smoothingFactor, int radius, int pa
                     const float invWeight = smoothingFactor / totalWeight;
                     const RGB &current = source(row, col);
 
-                    auto blend = [keepFactor, invWeight](uint8_t orig, float weightedSum) -> uint8_t
+                    auto blend = [keepFactor, invWeight](std::uint8_t orig, float weightedSum) -> std::uint8_t
                     {
                         float val = orig * keepFactor + weightedSum * invWeight;
-                        return static_cast<uint8_t>(std::clamp(val + 0.5f, 0.0f, 255.0f));
+                        return static_cast<std::uint8_t>(std::clamp(val + 0.5f, 0.0f, 255.0f));
                     };
 
                     matrix(row, col) = RGB{
@@ -81,6 +83,7 @@ void smoothMatrix(Matrix<RGB> &matrix, float smoothingFactor, int radius, int pa
                         blend(current.g, sumG),
                         blend(current.b, sumB)};
                 }
+            }
             }
         }
     }

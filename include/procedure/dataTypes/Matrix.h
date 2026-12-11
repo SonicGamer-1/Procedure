@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <vector>
 
+namespace procedure
+{
 template <typename T>
 struct Matrix
 {
@@ -16,3 +18,4 @@ struct Matrix
     T &operator()(std::size_t row, std::size_t column) { return data[row * cols + column]; }
     const T &operator()(std::size_t row, std::size_t column) const { return data[row * cols + column]; }
 };
+}

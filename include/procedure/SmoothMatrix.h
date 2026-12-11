@@ -1,6 +1,9 @@
 #pragma once
 
-#include "dataTypes/Matrix.h"
-#include "dataTypes/RGB.h"
+#include "procedure/dataTypes/Matrix.h"
+#include "procedure/dataTypes/RGB.h"
 
+namespace procedure
+{
 void smoothMatrix(Matrix<RGB> &matrix, float smoothingFactor, int radius = 2, int passes = 3);
+}

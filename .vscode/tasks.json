@@ -1,20 +1,14 @@
 {
     "tasks": [
         {
-            "type": "cppbuild",
-            "label": "C/C++: Build Procedure",
-            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "type": "shell",
+            "label": "CMake: Build Procedure",
+            "command": "cmake",
             "args": [
-                "-fdiagnostics-color=always",
-                "-g",
-                "-std=c++17",
-                "-I",
-                "${workspaceFolder}\\include",
-                "${workspaceFolder}\\src\\main.cpp",
-                "${workspaceFolder}\\src\\matrixModifiers\\MatrixGenerator.cpp",
-                "${workspaceFolder}\\src\\MatrixPrinter.cpp",
-                "-o",
-                "${workspaceFolder}\\procedure.exe"
+                "--build",
+                "${workspaceFolder}\\build",
+                "--config",
+                "Release"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -26,7 +20,7 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Build the Procedure application."
+            "detail": "Build the Procedure library with CMake."
         }
     ],
     "version": "2.0.0"

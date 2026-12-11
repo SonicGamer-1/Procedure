@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cstdint>
 
+namespace procedure
+{
 struct RGB
 {
     std::uint8_t r = 0;
@@ -21,3 +23,4 @@ struct RGB
         b = static_cast<std::uint8_t>(std::clamp(static_cast<int>(b) + db, minVal, maxVal));
     }
 };
+}

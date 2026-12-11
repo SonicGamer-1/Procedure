@@ -1,4 +1,4 @@
-#include "input/MatrixImporter.h"
+#include "procedure/input/MatrixImporter.h"
 #include <cctype>
 #include <cstdint>
 #include <cstdlib>
@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+namespace procedure
+{
 namespace
 {
     void skipCommentsAndWhitespace(std::ifstream &file)
@@ -84,9 +86,9 @@ bool importPPM(Matrix<RGB> &matrix, const std::string &ppmFilename)
         for (std::size_t col = 0; col < cols; ++col)
         {
             matrix(row, col) = RGB{
-                static_cast<uint8_t>(buffer[idx]),
-                static_cast<uint8_t>(buffer[idx + 1]),
-                static_cast<uint8_t>(buffer[idx + 2])};
+                static_cast<std::uint8_t>(buffer[idx]),
+                static_cast<std::uint8_t>(buffer[idx + 1]),
+                static_cast<std::uint8_t>(buffer[idx + 2])};
             idx += 3;
         }
     }
@@ -121,4 +123,5 @@ bool importPNG(Matrix<RGB> &matrix, const std::string &pngFilename, bool keepPPM
     }
 
     return loaded;
+}
 }

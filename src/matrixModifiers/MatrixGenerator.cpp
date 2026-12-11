@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <cstdlib>
 
+namespace procedure
+{
 namespace
 {
     constexpr int channelChangeLimit = 50;
@@ -23,7 +25,7 @@ namespace
 
 void advanceSeed(int &seed)
 {
-    const uint32_t value = static_cast<uint32_t>(seed);
+    const std::uint32_t value = static_cast<std::uint32_t>(seed);
     seed = static_cast<int>((value * 1103515245u + 12345u + value * value) & 0x7fffffffu);
 }
 
@@ -40,5 +42,6 @@ void modifyMatrix(Matrix<RGB> &matrix, int &seed)
             matrix(row, column).addClamped(redChange, greenChange, blueChange, minimumChannelValue, maximumChannelValue);
             advanceSeed(seed);
         }
+    }
     }
 }

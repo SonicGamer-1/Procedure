@@ -1,37 +1,45 @@
 # Procedure
 
-A C++ console program that generates a colorful 32 × 32 pixel matrix and saves
-it as `output.png` and `output.ppm`. Pixel colors are adjusted using a
-seed-based pseudo-random sequence, with channel values clamped to 20–220.
+Procedure is a reusable C++17 library for working with RGB matrices. It
+provides matrix and color types, seeded color generation, smoothing, and PPM
+and PNG import/export.
 
 ## Requirements
 
 - CMake 3.16 or newer
 - A C++17-compatible compiler
-- `ffmpeg` available on `PATH` to create the PNG output
+- `ffmpeg` on `PATH` when using PNG import or export
 
-## Build and run
-
-Configure and build with CMake:
+## Build
 
 ```powershell
 cmake -S . -B build -G "MinGW Makefiles"
 cmake --build build --config Release
 ```
 
-Run the generated `procedure.exe` from the build directory (or its `Release`
-subdirectory when using a multi-configuration generator).
+The CMake target is `Procedure::Procedure`. Add the project to another CMake
+project and link that target:
 
-## Code layout
+```cmake
+add_subdirectory(path/to/Procedure)
+target_link_libraries(my_app PRIVATE Procedure::Procedure)
+```
 
-- `src/main.cpp` contains the program entry point.
-- `src/matrixModifiers/` contains the matrix generation implementation.
-- `src/MatrixPrinter.cpp` handles terminal output and image exports.
-- `include/dataTypes/` defines the RGB color and matrix types.
-- `include/procedure/` declares generation and output interfaces.
+The library exports headers under the `procedure/` include prefix. For example:
 
-## Use
+```cpp
+#include <procedure/dataTypes/Matrix.h>
+#include <procedure/dataTypes/RGB.h>
+#include <procedure/MatrixGenerator.h>
 
-The program writes the matrix images to the current working directory, then
-prompts for a new seed. Enter an integer to update the existing matrix or `-1`
-to exit.
+int main()
+{
+    procedure::Matrix<procedure::RGB> matrix(64, 64, procedure::RGB(128, 128, 128));
+    int seed = 42;
+    procedure::modifyMatrix(matrix, seed);
+}
+```
+
+Public headers are in `include/procedure/`; implementations are in `src/`.
+`src/main.cpp` remains a scaffold for a consumer application and is not part
+of the library target.

@@ -5,6 +5,8 @@
 #include <vector>
 #include <iostream>
 
+namespace procedure
+{
 void printMatrix(const Matrix<RGB> &matrix)
 {
     // Reserve ~22 bytes per pixel + 1 newline per row to avoid reallocations
@@ -84,4 +86,5 @@ bool exportPNG(const Matrix<RGB> &matrix, const std::string &pngFilename, bool k
     }
 
     return result == 0;
+}
 }

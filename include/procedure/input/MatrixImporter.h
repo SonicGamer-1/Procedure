@@ -1,8 +1,11 @@
 #pragma once
 
-#include "dataTypes/Matrix.h"
-#include "dataTypes/RGB.h"
+#include "procedure/dataTypes/Matrix.h"
+#include "procedure/dataTypes/RGB.h"
 #include <string>
 
+namespace procedure
+{
 bool importPPM(Matrix<RGB> &matrix, const std::string &ppmFilename);
 bool importPNG(Matrix<RGB> &matrix, const std::string &pngFilename, bool keepPPM = false);
+}
