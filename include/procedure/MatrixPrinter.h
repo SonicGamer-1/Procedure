@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Matrix.h"
-#include "RGB.h"
+#include "dataTypes/Matrix.h"
+#include "dataTypes/RGB.h"
 #include <string>
 
 void printMatrix(const Matrix<RGB> &matrix);

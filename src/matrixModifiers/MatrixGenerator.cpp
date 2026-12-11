@@ -1,24 +1,24 @@
-#include "MatrixGenerator.h"
+#include "procedure/MatrixGenerator.h"
 
 #include <cstdint>
 #include <cstdlib>
 
 namespace
 {
-constexpr int channelChangeLimit = 50;
-constexpr int minimumChannelValue = 20;
-constexpr int maximumChannelValue = 220;
+    constexpr int channelChangeLimit = 50;
+    constexpr int minimumChannelValue = 20;
+    constexpr int maximumChannelValue = 220;
 
-int randomInt(int &seed)
-{
-    advanceSeed(seed);
-    return static_cast<int>(std::rand() + seed);
-}
+    int randomInt(int &seed)
+    {
+        advanceSeed(seed);
+        return static_cast<int>(std::rand() + seed);
+    }
 
-int randomSign(int &seed)
-{
-    return (randomInt(seed) & 1) ? 1 : -1;
-}
+    int randomSign(int &seed)
+    {
+        return (randomInt(seed) & 1) ? 1 : -1;
+    }
 }
 
 void advanceSeed(int &seed)
@@ -37,8 +37,7 @@ void modifyMatrix(Matrix<RGB> &matrix, int &seed)
             const int redChange = (randomInt(seed) % channelChangeLimit + 1) * randomSign(seed);
             const int greenChange = (randomInt(seed) % channelChangeLimit + 1) * randomSign(seed);
             const int blueChange = (randomInt(seed) % channelChangeLimit + 1) * randomSign(seed);
-            matrix(row, column).addClamped(
-                redChange, greenChange, blueChange, minimumChannelValue, maximumChannelValue);
+            matrix(row, column).addClamped(redChange, greenChange, blueChange, minimumChannelValue, maximumChannelValue);
             advanceSeed(seed);
         }
     }

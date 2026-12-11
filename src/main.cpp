@@ -1,7 +1,8 @@
-#include "Matrix.h"
-#include "MatrixGenerator.h"
-#include "MatrixPrinter.h"
-#include "RGB.h"
+#include "dataTypes/Matrix.h"
+#include "procedure/MatrixGenerator.h"
+#include "procedure/MatrixPrinter.h"
+#include "dataTypes/RGB.h"
+#include "procedure/SmoothMatrix.h"
 
 #include <iostream>
 
@@ -15,6 +16,7 @@ int main()
 {
     int seed = initialSeed;
     Matrix<RGB> matrix(matrixSize, matrixSize, RGB(128, 128, 128));
+    Matrix<RGB> smoothedMatrix = matrix; // Create a copy for smoothing
     modifyMatrix(matrix, seed);
 
     while (true)
@@ -22,7 +24,7 @@ int main()
         std::cout << "\nCurrent seed: " << seed << "\n";
         std::cout << "Current matrix:\n";
         exportPPM(matrix, "output.ppm");
-        exportPNG(matrix, "output.png", true);
+        exportPNG(matrix, "output.png", false);
 
         std::cout << "\nEnter a new seed (or -1 to exit): ";
         if (!(std::cin >> seed) || seed == -1)
@@ -30,6 +32,11 @@ int main()
 
         advanceSeed(seed);
         modifyMatrix(matrix, seed);
+
+        smoothedMatrix = matrix;            // Reset smoothedMatrix to the modified matrix
+        smoothMatrix(smoothedMatrix, 0.5f); // Apply smoothing with a factor
+        exportPPM(smoothedMatrix, "smoothed_output.ppm");
+        exportPNG(smoothedMatrix, "smoothed_output.png", false);
     }
 
     return 0;

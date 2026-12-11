@@ -1,43 +1,37 @@
 # Procedure
 
-A small C++ console program that generates and displays a colorful 256 × 256
-pixel matrix. Each pixel starts as medium gray, then its red, green, and blue
-channels are independently adjusted using a seed-based pseudo-random sequence.
-Channel values are clamped to the range 20–220.
+A C++ console program that generates a colorful 32 × 32 pixel matrix and saves
+it as `output.png` and `output.ppm`. Pixel colors are adjusted using a
+seed-based pseudo-random sequence, with channel values clamped to 20–220.
 
 ## Requirements
 
+- CMake 3.16 or newer
 - A C++17-compatible compiler
-- A terminal that supports 24-bit ANSI background colors
+- `ffmpeg` available on `PATH` to create the PNG output
 
 ## Build and run
 
-With `g++`:
-
-```sh
-g++ -std=c++17 -O2 -o procedure main.cpp MatrixGenerator.cpp MatrixPrinter.cpp
-./procedure
-```
-
-On Windows, run `procedure.exe` after compiling:
+Configure and build with CMake:
 
 ```powershell
-g++ -std=c++17 -O2 -o procedure.exe main.cpp MatrixGenerator.cpp MatrixPrinter.cpp
-.\procedure.exe
+cmake -S . -B build -G "MinGW Makefiles"
+cmake --build build --config Release
 ```
+
+Run the generated `procedure.exe` from the build directory (or its `Release`
+subdirectory when using a multi-configuration generator).
 
 ## Code layout
 
-- `main.cpp` contains the interactive program loop.
-- `RGB.h` defines the RGB color type and channel clamping.
-- `Matrix.h` provides the reusable matrix template.
-- `MatrixGenerator.h` and `MatrixGenerator.cpp` implement seed handling and
-  matrix color changes.
-- `MatrixPrinter.h` and `MatrixPrinter.cpp` render the matrix with ANSI colors.
+- `src/main.cpp` contains the program entry point.
+- `src/matrixModifiers/` contains the matrix generation implementation.
+- `src/MatrixPrinter.cpp` handles terminal output and image exports.
+- `include/dataTypes/` defines the RGB color and matrix types.
+- `include/procedure/` declares generation and output interfaces.
 
 ## Use
 
-The program displays the matrix and its current seed, then prompts for a new
-seed. Enter an integer to update the seed and modify the existing matrix again.
-Enter `-1` to exit. Each update is applied to the current colors rather than
-resetting the matrix to gray.
+The program writes the matrix images to the current working directory, then
+prompts for a new seed. Enter an integer to update the existing matrix or `-1`
+to exit.
