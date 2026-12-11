@@ -3,19 +3,20 @@
 #include "procedure/MatrixPrinter.h"
 #include "dataTypes/RGB.h"
 #include "procedure/SmoothMatrix.h"
+#include "input/MatrixImporter.h"
 
 #include <iostream>
 
 namespace
 {
     constexpr int initialSeed = 42;
-    constexpr std::size_t matrixSize = 32;
+    constexpr std::size_t matrixSize = 128;
 }
 
 int main()
 {
     int seed = initialSeed;
-    Matrix<RGB> matrix(matrixSize, matrixSize, RGB(128, 128, 128));
+    Matrix<RGB> matrix(matrixSize, matrixSize, RGB(255, 128, 128));
     Matrix<RGB> smoothedMatrix = matrix; // Create a copy for smoothing
     modifyMatrix(matrix, seed);
 
@@ -23,6 +24,13 @@ int main()
     {
         std::cout << "\nCurrent seed: " << seed << "\n";
         std::cout << "Current matrix:\n";
+
+        smoothedMatrix = matrix;             // Reset smoothedMatrix to the modified matrix
+        smoothMatrix(smoothedMatrix, 0.75f); // Apply smoothing with a factor
+
+        exportPPM(smoothedMatrix, "smoothed_output.ppm");
+        exportPNG(smoothedMatrix, "smoothed_output.png", false);
+
         exportPPM(matrix, "output.ppm");
         exportPNG(matrix, "output.png", false);
 
@@ -32,11 +40,6 @@ int main()
 
         advanceSeed(seed);
         modifyMatrix(matrix, seed);
-
-        smoothedMatrix = matrix;            // Reset smoothedMatrix to the modified matrix
-        smoothMatrix(smoothedMatrix, 0.5f); // Apply smoothing with a factor
-        exportPPM(smoothedMatrix, "smoothed_output.ppm");
-        exportPNG(smoothedMatrix, "smoothed_output.png", false);
     }
 
     return 0;
