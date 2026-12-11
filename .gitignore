@@ -15,3 +15,7 @@
 /output.png
 /output.png.temp.ppm
 /output.ppm
+
+/smoothed_output.png
+/smoothed_output.png.temp.ppm
+/smoothed_output.ppm
