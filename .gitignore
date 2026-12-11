@@ -1,0 +1,17 @@
+# Compiled binaries and build output
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+/build/
+/cmake-build-*/
+
+# Visual Studio
+.vs/
+
+# Generated matrix output
+/output.png
+/output.png.temp.ppm
+/output.ppm

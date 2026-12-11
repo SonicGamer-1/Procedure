@@ -7,8 +7,8 @@
 
 namespace
 {
-constexpr int initialSeed = 42;
-constexpr std::size_t matrixSize = 256;
+    constexpr int initialSeed = 42;
+    constexpr std::size_t matrixSize = 32;
 }
 
 int main()
@@ -21,7 +21,8 @@ int main()
     {
         std::cout << "\nCurrent seed: " << seed << "\n";
         std::cout << "Current matrix:\n";
-        printMatrix(matrix);
+        exportPPM(matrix, "output.ppm");
+        exportPNG(matrix, "output.png", true);
 
         std::cout << "\nEnter a new seed (or -1 to exit): ";
         if (!(std::cin >> seed) || seed == -1)
