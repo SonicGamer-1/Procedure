@@ -1,7 +1,7 @@
 #include "procedure/MatrixGenerator.h"
 
 #include <cstdint>
-#include <cstdlib>
+#include <random>
 
 namespace procedure
 {
@@ -11,16 +11,6 @@ namespace
     constexpr int minimumChannelValue = 20;
     constexpr int maximumChannelValue = 220;
 
-    int randomInt(int &seed)
-    {
-        advanceSeed(seed);
-        return static_cast<int>(std::rand() + seed);
-    }
-
-    int randomSign(int &seed)
-    {
-        return (randomInt(seed) & 1) ? 1 : -1;
-    }
 }
 
 void advanceSeed(int &seed)
@@ -31,17 +21,26 @@ void advanceSeed(int &seed)
 
 void modifyMatrix(Matrix<RGB> &matrix, int &seed)
 {
+    std::mt19937 engine(static_cast<std::uint32_t>(seed));
+    std::uniform_int_distribution<int> magnitudeDistribution(1, channelChangeLimit);
+    std::uniform_int_distribution<int> signDistribution(0, 1);
+
     for (std::size_t row = 0; row < matrix.rows; ++row)
     {
         for (std::size_t column = 0; column < matrix.cols; ++column)
         {
-            std::srand(seed);
-            const int redChange = (randomInt(seed) % channelChangeLimit + 1) * randomSign(seed);
-            const int greenChange = (randomInt(seed) % channelChangeLimit + 1) * randomSign(seed);
-            const int blueChange = (randomInt(seed) % channelChangeLimit + 1) * randomSign(seed);
+            const auto change = [&]() {
+                const int magnitude = magnitudeDistribution(engine);
+                return signDistribution(engine) == 0 ? -magnitude : magnitude;
+            };
+
+            const int redChange = change();
+            const int greenChange = change();
+            const int blueChange = change();
             matrix(row, column).addClamped(redChange, greenChange, blueChange, minimumChannelValue, maximumChannelValue);
-            advanceSeed(seed);
         }
     }
-    }
+
+    advanceSeed(seed);
+}
 }

@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <cstddef>
+#include <stdexcept>
 #include <type_traits>
 
 namespace procedure
@@ -21,19 +23,33 @@ namespace procedure
         void addClamped(int dr, int dg, int db,
                         int minVal = 0, int maxVal = 255)
         {
+            if (minVal < 0 || maxVal > 255 || minVal > maxVal)
+            {
+                throw std::invalid_argument("RGB clamp bounds must satisfy 0 <= min <= max <= 255");
+            }
+
             r = static_cast<std::uint8_t>(
-                std::clamp(static_cast<int>(r) + dr, minVal, maxVal));
+                std::clamp(static_cast<std::int64_t>(r) + dr,
+                           static_cast<std::int64_t>(minVal),
+                           static_cast<std::int64_t>(maxVal)));
 
             g = static_cast<std::uint8_t>(
-                std::clamp(static_cast<int>(g) + dg, minVal, maxVal));
+                std::clamp(static_cast<std::int64_t>(g) + dg,
+                           static_cast<std::int64_t>(minVal),
+                           static_cast<std::int64_t>(maxVal)));
 
             b = static_cast<std::uint8_t>(
-                std::clamp(static_cast<int>(b) + db, minVal, maxVal));
+                std::clamp(static_cast<std::int64_t>(b) + db,
+                           static_cast<std::int64_t>(minVal),
+                           static_cast<std::int64_t>(maxVal)));
         }
     };
 
-    // Memory layout guarantees
-    static_assert(sizeof(RGB) == 3);
+    static_assert(sizeof(RGB) == 3, "RGB must occupy exactly three bytes");
     static_assert(std::is_standard_layout_v<RGB>);
+    static_assert(std::is_trivially_copyable_v<RGB>);
+    static_assert(offsetof(RGB, r) == 0);
+    static_assert(offsetof(RGB, g) == 1);
+    static_assert(offsetof(RGB, b) == 2);
 
 }

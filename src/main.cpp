@@ -1,9 +1,4 @@
-#include "procedure/MatrixGenerator.h"
-#include "procedure/MatrixPrinter.h"
-#include "procedure/SmoothMatrix.h"
-#include "procedure/dataTypes/Matrix.h"
-#include "procedure/dataTypes/RGB.h"
-#include "procedure/input/MatrixImporter.h"
+#include "procedure.h"
 
 int main()
 {
